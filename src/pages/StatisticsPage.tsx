@@ -214,7 +214,7 @@ export function StatisticsPage() {
       {/* Skipper Participation */}
       <div className="card">
         <h2 className="text-xl font-semibold text-gray-900 mb-2">Schipper Deelname</h2>
-        <p className="text-sm text-gray-600 mb-6">Gesorteerd op vaardagen; halve dagen tellen als 0,5 dag.</p>
+        <p className="text-sm text-gray-600 mb-6">Gesorteerd op aantal events, van hoog naar laag. Voor de vaardagen tellen halve dagen als 0,5 dag.</p>
         {statistics.skipper_participation.length > 0 ? (
           <div className="space-y-4">
             {statistics.skipper_participation.map((skipper) => (
