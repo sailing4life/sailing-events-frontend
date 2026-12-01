@@ -21,6 +21,7 @@ interface Statistics {
     first_name: string;
     last_name: string;
     email: string;
+    event_count: number;
     times_participated: number;
   }>;
   event_types: Array<{
@@ -212,12 +213,13 @@ export function StatisticsPage() {
 
       {/* Skipper Participation */}
       <div className="card">
-        <h2 className="text-xl font-semibold text-gray-900 mb-6">Schipper Deelname</h2>
+        <h2 className="text-xl font-semibold text-gray-900 mb-2">Schipper Deelname</h2>
+        <p className="text-sm text-gray-600 mb-6">Gesorteerd op vaardagen; halve dagen tellen als 0,5 dag.</p>
         {statistics.skipper_participation.length > 0 ? (
           <div className="space-y-4">
             {statistics.skipper_participation.map((skipper) => (
               <div key={skipper.id}>
-                <div className="flex items-center justify-between mb-2">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mb-2">
                   <div>
                     <span className="font-medium text-gray-900">
                       {skipper.first_name} {skipper.last_name}
@@ -225,7 +227,9 @@ export function StatisticsPage() {
                     <span className="text-sm text-gray-600 ml-2">{skipper.email}</span>
                   </div>
                   <span className="text-sm font-semibold text-gray-900">
-                    {formatCount(skipper.times_participated)} keer
+                    {skipper.event_count} {skipper.event_count === 1 ? 'event' : 'events'}
+                    {' · '}
+                    {skipper.times_participated.toLocaleString('nl-NL')} {skipper.times_participated === 1 ? 'vaardag' : 'vaardagen'}
                   </span>
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-3">

@@ -444,6 +444,7 @@ export const statisticsApi = {
       first_name: string;
       last_name: string;
       email: string;
+      event_count: number;
       times_participated: number;
     }>;
     event_types: Array<{
